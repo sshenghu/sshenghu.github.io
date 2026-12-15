@@ -6,13 +6,13 @@ author_profile: true
 hide_title: true
 ---
 
-My research focuses on wireless sensing, communications, computing, control, and network intelligence for AI-empowered mobile agents, immersive applications, and autonomous wireless networks.
+I study how robots use wireless sensing, communications, and edge computing to perceive their surroundings, plan actions, and collaborate. I also study how AI agents can support the autonomous management of wireless networks.
 
-### Research Topics
+### Specific Research Topics
 
-- **Task-oriented sensing, communications, and computing for AI-empowered mobile agents**
-- **Generative AI-empowered immersive communications**
-- **AI-agent-assisted autonomous wireless networks**
+- Innovative wireless and sensor techniques
+- Efficient, distributed, and collaborative inference
+- Continual and in-context learning
 
 ### Research Frameworks
 
