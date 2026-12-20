@@ -6,11 +6,11 @@ author_profile: true
 hide_title: true
 ---
 
-I study how robots use wireless sensing, communications, and edge computing to perceive their surroundings, plan actions, and collaborate. I also study how AI agents can support the autonomous management of wireless networks.
+My research investigates how wireless sensing, communications, and distributed computing enable embodied agents to perceive their surroundings, plan actions, and collaborate in dynamic environments. I also study how AI agents can autonomously manage wireless networks.
 
 ### Specific Research Topics
 
-- Innovative wireless and sensor techniques
+- Wireless sensing, radio mapping, and communications for AI agents
 - Efficient, distributed, and collaborative inference
 - Continual and in-context learning
 
