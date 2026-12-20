@@ -14,13 +14,15 @@ hide_title: true
 
 ## Qualifications
 
-I am looking for self-motivated students who have a strong interest in our [research topics](/research/) and can make appropriate and efficient use of AI tools in their research.
+I am looking for self-motivated students who can make appropriate and efficient use of AI tools in their research.
 
 **Ph.D. applicants**
 
-- Should have one or two first- or second-author papers on related topics.
+- Should have a strong interest in our [research topics](/research/).
+- Should have one first- or second-author paper on a related topic.
 - Must meet the University's [English language requirements](https://fytgs.hkust-gz.edu.cn/admissions/before-submitting-an-application/admission-requirements).
-- **Must complete at least one month of full-time research or its part-time equivalent under my supervision to assess mutual fit prior to an admission decision.**
+
+**Note: Ph.D. applicants must complete at least one month of full-time research or its part-time equivalent under my supervision to assess mutual fit prior to an admission decision.**
 
 **Research assistant applicants**
 
