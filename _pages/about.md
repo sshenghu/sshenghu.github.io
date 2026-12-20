@@ -18,4 +18,4 @@ My research focuses on wireless sensing, communications, and distributed computi
 
 ### Open Positions
 
-I am recruiting Ph.D. students for Fall 2027 and welcome applications for research assistant and intern positions year-round. Please visit [Research](/research/) and [Supervision and Recruitment](/supervision/) for details.
+I am recruiting Ph.D. students for Fall 2027 and welcome applications for research assistant and intern positions year-round. Please visit [Research](/research/) and [Recruitment](/recruitment/) for details.
