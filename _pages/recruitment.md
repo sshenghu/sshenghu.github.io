@@ -10,7 +10,7 @@ hide_title: true
 
 - **Ph.D. students** — Fall 2027
 - **Research assistants** — Full-time, on-site, year-round
-- **Research interns-A** — Voluntary, remote, year-round
+- **Research interns** — Voluntary, remote, year-round
 
 ## Qualifications
 
