@@ -37,7 +37,7 @@ Please email the following materials to [shishenghu@hkust-gz.edu.cn](mailto:shis
 
 - `PhD Application | Fall 2027 | Full Name`
 - `RA Application | Available Month Year | Full Name`
-- `Research Intern Application | Voluntary or Paid | Available Month Year | Full Name`
+- `Research Intern Application | Available Month Year | Full Name`
 
 ## Studentship
 
