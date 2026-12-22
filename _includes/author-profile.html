@@ -122,22 +122,41 @@
   </div>
 </div>
 {% if page.url == "/" %}
-<style>
-  .profile-visitor-map { width: 175px; max-width: 100%; margin-top: 1em; }
-  @media (max-width: 63.99em) {
-    .profile-visitor-map { display: none; }
-  }
-</style>
-<div class="profile-visitor-map"></div>
-<script>
-  // Keep third-party requests out of the initial page and navigation load.
-  window.addEventListener('load', function () {
-    var container = document.querySelector('.profile-visitor-map');
-    var map = document.createElement('script');
-    map.id = 'mapmyvisitors';
-    map.async = true;
-    map.src = 'https://mapmyvisitors.com/map.js?cl=ffffff&w=175&t=tt&d=w-5Q_gsDLRFpg4_igfWsp96ihFC_MhvE3ma5odP-loQ';
-    container.appendChild(map);
-  }, { once: true });
-</script>
+{% assign visitor_key = "w-5Q_gsDLRFpg4_igfWsp96ihFC_MhvE3ma5odP-loQ" %}
+<div class="profile-visitor-map" style="width: 175px; max-width: 100%; margin: 1em auto 0;">
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var box = document.querySelector('.profile-visitor-map');
+      var sidebar = box.parentElement;
+      var content = document.querySelector('.page__content');
+      var desktop = window.matchMedia('(min-width: 57.8125em)');
+
+      function placeMap() {
+        var target = desktop.matches || !content ? sidebar : content;
+        if (box.parentElement !== target) target.appendChild(box);
+      }
+
+      placeMap();
+      if (desktop.addEventListener) desktop.addEventListener('change', placeMap);
+      else desktop.addListener(placeMap);
+
+      var widget = document.createElement('script');
+      widget.id = 'mapmyvisitors';
+      widget.async = true;
+      widget.src = 'https://mapmyvisitors.com/map.js?cl=ffffff&w=a&t=tt&d={{ visitor_key }}';
+      widget.onerror = function () {
+        var image = new Image(175, 98);
+        image.alt = 'Visitor map';
+        image.style.cssText = 'display: block; max-width: 100%; height: auto;';
+        image.onerror = function () { box.remove(); };
+        image.src = 'https://mapmyvisitors.com/map.png?cl=ffffff&w=175&t=tt&d={{ visitor_key }}';
+        box.appendChild(image);
+      };
+      box.appendChild(widget);
+    });
+  </script>
+  <noscript>
+    <img src="https://mapmyvisitors.com/map.png?cl=ffffff&amp;w=175&amp;t=tt&amp;d={{ visitor_key }}" width="175" height="98" style="max-width: 100%; height: auto;" alt="Visitor map">
+  </noscript>
+</div>
 {% endif %}
