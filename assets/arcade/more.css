@@ -37,13 +37,26 @@
 .arcade .controls button:disabled { opacity: .4; cursor: default; }
 .arcade .controls button:enabled:hover { filter: brightness(.93); }
 .arcade .finish { margin: 65px auto; font-size: 22px; font-weight: bold; }
-.arcade .run-victory { width: min(100%, 310px); margin: 12px auto; }
-.arcade .run-victory + .finish { margin: 0; color: var(--accent); font-size: 26px; }
+.arcade :is(.run-victory, .offer-art) { width: min(100%, 310px); margin: 12px auto; }
+.arcade :is(.run-victory, .offer-art) + .finish { margin: 0; color: var(--accent); font-size: 26px; }
+.arcade .ribbon { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
+  .arcade .offer-letter { animation: offer-pop .65s ease-out; }
+  .arcade .ribbon { animation-name: ribbon-burst; animation-timing-function: linear; }
   .arcade .victory-jump { animation: victory-jump .7s .15s; }
   .arcade .victory-arm { animation: lift-trophy .8s .1s backwards; }
   .arcade .victory-cup { animation: lift-trophy .8s .1s backwards; --start: -40deg; --peak: 8deg; }
   .arcade .victory-sparks { transform-origin: center; animation: victory-burst .8s .24s backwards; }
+}
+@keyframes offer-pop {
+  from { transform: translateY(16px); }
+  60% { transform: translateY(-6px); }
+}
+@keyframes ribbon-burst {
+  0% { opacity: 1; transform: translate(0,0); animation-timing-function: ease-out; }
+  36% { transform: translate(calc(var(--dx) * .76), var(--dy)) rotate(calc(var(--spin) * .48)); animation-timing-function: ease-in; }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), 55px) rotate(var(--spin)); }
 }
 @keyframes victory-jump {
   0%, 100% { transform: translateY(0); }

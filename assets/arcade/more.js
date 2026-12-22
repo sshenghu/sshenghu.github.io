@@ -26,7 +26,7 @@
     if (kind === "pumpkin") {
       const frame = document.createElement("iframe");
       frame.title = name;
-      frame.src = "../assets/slingshot/index.html";
+      frame.src = "../assets/slingshot/index.html?v=3";
       stage.append(frame);
       return;
     }
@@ -196,6 +196,40 @@
     return art;
   }
 
+  function offerArt() {
+    const art = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    art.setAttribute("class", "offer-art");
+    art.setAttribute("viewBox", "0 0 300 150");
+    art.setAttribute("aria-hidden", "true");
+    const colors = ["#229674", "#efa72b", "#4ba6cf", "#f58468", "#9071cc"];
+    const ribbons = Array.from({length: 28}, (_, i) => {
+      const side = i % 2 ? 1 : -1;
+      const dx = side * (55 + Math.random() * 85);
+      const dy = -35 - Math.random() * 56;
+      return `<path class="ribbon" d="M-2-5q4 2 2 5t2 5" stroke="${colors[i % colors.length]}"
+        style="--dx:${dx}px;--dy:${dy}px;--spin:${side * (240 + Math.random()*360)}deg;
+               animation-delay:${i*14}ms;animation-duration:${1.3 + Math.random()*.6}s"/>`;
+    });
+    art.innerHTML = `
+      <ellipse cx="150" cy="136" rx="44" ry="4" stroke="none" fill="#e2f2eb"/>
+      <g transform="translate(150 100)" stroke-width="4">${ribbons.join("")}</g>
+      <g stroke="#218164">
+        <path d="M110 77l36-26q4-3 8 0l36 26v42h-80Z" fill="#bde9d9"/>
+        <g class="offer-letter">
+          <rect x="120" y="38" width="60" height="69" rx="5" fill="white"/>
+          <path d="M150 48l4.5 9 10 1.5-7.3 7 1.8 10-9-4.7-9 4.7 1.8-10-7.3-7 10-1.5Z"
+                fill="#ffca50" stroke="#e99c24" stroke-width="2"/>
+        </g>
+        <path d="M110 77l40 25 40-25v42q0 6-6 6h-68q-6 0-6-6Z" fill="#e1f6ed"/>
+        <path d="M113 123l29-26m16 0 29 26"/>
+      </g>
+      <g class="victory-sparks">
+        <path d="M86 52v12m-6-6h12m123 30v10m-5-5h10" stroke="#eaaa2d"/>
+        <path d="M202 46l6-7M86 95l-7 6" stroke="#52a9c8"/>
+      </g>`;
+    return art;
+  }
+
   function timed(kind, {field, hint, left, right, button, finish}) {
     const running = kind === "run";
     const hurdleLimit = 10;
@@ -294,7 +328,7 @@
         return false;
       });
       if (elapsed >= 30) {
-        finish(offerCount(), "Your 30 seconds are up!");
+        finish(offerCount(), "Your 30 seconds are up!", offerArt());
         return false;
       }
       return true;

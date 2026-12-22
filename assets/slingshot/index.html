@@ -29,7 +29,7 @@
     .paused #resume { display: block; }
     .paused #field { cursor: pointer; }
     .touch { display: none; }
-    @media (hover: none) {
+    @media (hover: none), (pointer: coarse) {
       .mouse { display: none; }
       .touch { display: inline; }
     }
@@ -56,7 +56,7 @@
 <body>
 <main>
   <svg id="field" viewBox="0 0 200 560" tabindex="0" role="application"
-       aria-label="Move to aim and click to shoot the pumpkin. Or use left and right arrows and Space. Press P to pause.">
+       aria-label="Hold and drag to aim, then release to shoot. With a mouse, aim and click. Or use left and right arrows and Space. Press P to pause.">
     <text id="score" x="19" y="32" font-size="14" fill="#566169">0</text>
     <text id="unit" x="37" y="32" fill="#66737b" font-size="14">hits</text>
     <text id="shots" x="91" y="32" fill="#66737b" font-size="14">10 left</text>
@@ -80,7 +80,10 @@
     </g>
     <g fill="#67747c" font-size="14">
       <text class="mouse" x="100" y="538">Aim &amp; click to shoot</text>
-      <text class="touch" x="100" y="538">Tap to shoot</text>
+      <text class="touch">
+        <tspan x="100" y="529">Hold and drag to aim</tspan>
+        <tspan x="100" y="548">Release to shoot</tspan>
+      </text>
     </g>
     <g id="reward" visibility="hidden">
       <text y="-2" font-size="23" fill="#414a50">Congrats!</text>
