@@ -8,6 +8,20 @@ hide_title: true
 
 For a complete and up-to-date publication list, please visit my [Google Scholar profile](https://scholar.google.com/citations?user=oNVwWjIAAAAJ&hl=en).
 
+### Books
+
+{% assign book_cover = "/images/edge-isac.png" | relative_url %}
+<div class="book-entry">
+  <a href="{{ book_cover }}" aria-label="Enlarge the book cover">
+    <img src="{{ book_cover }}" width="1860" height="2820" alt="Cover of Edge Intelligence-Empowered Integrated Sensing and Communications">
+  </a>
+  <div>
+    <strong>Edge Intelligence-Empowered Integrated Sensing and Communications</strong>
+    <p><strong>Shisheng Hu</strong>, Conghao Zhou, and Weihua Zhuang</p>
+    <em>SpringerBriefs in Computer Science</em>, Springer, 2027 (forthcoming).
+  </div>
+</div>
+
 ### Selected Publications
 
 [1] **S. Hu**, J. Gao, X. Qin, C. Zhou, X. Huang, M. Li, M. He, and X. Shen, “[Drift-Adaptive Slicing-Based Resource Management for Cooperative ISAC Networks](https://ieeexplore.ieee.org/document/11066172/),” *IEEE Transactions on Cognitive Communications and Networking* (**IEEE TCCN**), vol. 12, pp. 2631–2646, 2026.

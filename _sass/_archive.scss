@@ -27,6 +27,25 @@
   }
 }
 
+.book-entry {
+  display: grid;
+  grid-template-columns: min(34%, 220px) 1fr;
+  align-items: center;
+  gap: min(4vw, 1.5em);
+
+  img {
+    cursor: zoom-in;
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 1px 5px rgba(#000, 0.2);
+  }
+
+  p {
+    margin: 0.6em 0;
+  }
+}
+
 .archive__subtitle {
   margin: 1.414em 0 0;
   padding-bottom: 0.5em;
