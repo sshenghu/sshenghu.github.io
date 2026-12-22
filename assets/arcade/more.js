@@ -218,7 +218,7 @@
     }
     function action() {
       if (!active) play(true);
-      if (running && height === 0) speed = 580;
+      if (running && height === 0) speed = 615;
     }
     function move(e) {
       const rect = field.getBoundingClientRect();
@@ -241,26 +241,33 @@
     listen(document, "keyup", e => held.delete(e.key));
     listen(document, "visibilitychange", () => { if (document.hidden && active) play(false); });
 
-    const hurdleNames = { DDL: "deadline", Exam: "exam", Review: "review", Revise: "revision" };
-    const labels = Object.keys(hurdleNames);
+    const hurdleNames = {
+      DDL: "deadline", Exam: "exam", Rebuttal: "rebuttal",
+      Revise: "revision", Defense: "defense", Interview: "interview"
+    };
+    const hurdleWidth = 86;
+    // The opening DDL counts toward the first set of six.
+    const labels = Object.keys(hurdleNames).filter(label => label !== "DDL");
     function run(dt) {
       // Integrate the jump in pixels and seconds, with a fixed floor at y = 234.
       const pace = Math.min(430, 220 + elapsed*5);
       height = Math.max(0, height + speed*dt - 780*dt*dt);
       speed = height ? speed - 1560*dt : 0;
       if (spawned < hurdleLimit && elapsed >= next) {
-        objects.push({x: 490, label: labels[Math.floor(Math.random()*labels.length)]});
+        if (!labels.length) labels.push(...Object.keys(hurdleNames));
+        const [label] = labels.splice(Math.floor(Math.random()*labels.length), 1);
+        objects.push({x: 490, label});
         spawned++;
         next = elapsed + 1.13 + Math.random()*.7;
       }
       for (const block of objects) {
         block.x -= pace*dt;
-        if (height < 41 && block.x < 101 && block.x+70 > 74) {
+        if (height < 41 && block.x < 101 && block.x + hurdleWidth > 74) {
           finish(`${points} / ${hurdleLimit} hurdles cleared`,
             "The " + hurdleNames[block.label] + " caught you after " + elapsed.toFixed(1) + " seconds.");
           return false;
         }
-        if (!block.passed && block.x+70 <= 74) {
+        if (!block.passed && block.x + hurdleWidth <= 74) {
           block.passed = true;
           points++;
           if (points === hurdleLimit) {
@@ -269,7 +276,7 @@
           }
         }
       }
-      objects = objects.filter(item => item.x > -75);
+      objects = objects.filter(item => item.x > -hurdleWidth - 2);
       return true;
     }
 
@@ -307,8 +314,8 @@
             <use href="#runner" y="-2"/>
             <path d="M-8-14l${-step} 12h-6M4-14l${step} 12h6"/>
           </g>` + objects.map(b=>`<g transform="translate(${b.x} 192)">
-            <rect width="70" height="42" rx="5" fill="white" stroke="#3887aa"/>
-            <text x="35" y="27" font-size="16" fill="#267fa5">${b.label}</text>
+            <rect width="${hurdleWidth}" height="42" rx="5" fill="white" stroke="#3887aa"/>
+            <text x="${hurdleWidth/2}" y="27" font-size="16" fill="#267fa5">${b.label}</text>
           </g>`).join("");
       } else {
         // SVG paints in document order. Keep the opaque basket in front of falling labels.
