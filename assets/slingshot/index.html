@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pumpkin Slingshot</title>
+  <style>
+    body { margin: 0; height: 100vh; display: grid; place-items: center; }
+    main {
+      position: relative; width: min(100vw, 35.7142857vh); aspect-ratio: 5/14;
+      background: white; overflow: hidden; user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #494e52;
+    }
+    #field { display: block; width: 100%; cursor: crosshair; touch-action: none; outline: none; }
+    #field:focus-visible { box-shadow: inset 0 0 0 4px #337b9a; border-radius: inherit; }
+    [hidden] { display: none !important; }
+    #field text { text-anchor: middle; font-weight: 500; }
+    #field #score { text-anchor: end; font-variant-numeric: tabular-nums; }
+    button {
+      width: 16%; aspect-ratio: 1; border: 0; border-radius: 50%; cursor: pointer;
+      background: transparent; color: #758087; position: absolute; top: 2%; right: 0;
+      display: grid; place-items: center; padding: 4%;
+    }
+    button:hover, button:focus-visible { background: #f3f6f7; }
+    button svg { width: 100%; }
+    #reset { right: 16%; }
+    #resume, .paused #pause, .paused #aim { display: none; }
+    .paused #resume { display: block; }
+    .paused #field { cursor: pointer; }
+    .touch { display: none; }
+    @media (hover: none) {
+      .mouse { display: none; }
+      .touch { display: inline; }
+    }
+    #result {
+      position: absolute; inset: 0; background: white; text-align: center;
+      display: flex; overflow: auto; font-size: clamp(11px, min(7.5vw, 2.67vh), 18px);
+    }
+    #result section { width: 94%; margin: auto; padding-block: .5em; }
+    #school { color: #a34f0a; font-size: .82em; font-weight: 600; letter-spacing: .02em; }
+    #result strong { display: block; font-size: 1.26em; line-height: 1.18; margin-top: .35em; }
+    #summary { font-size: .98em; margin: .65em auto; }
+    #tally { font-size: .93em; padding: .6em 0; border-block: 1px solid #e6ebed; margin: .8em auto 1.1em; }
+    #tally div { display: flex; justify-content: space-between; line-height: 1.65; text-align: left; }
+    #tally dd { color: #236e89; font-weight: 650; font-variant-numeric: tabular-nums; margin: 0 0 0 .3em; }
+    #tally:empty { display:none; }
+    #result button { position: static; display: inline-block; width: 84%; aspect-ratio: auto; border-radius: 2em;
+      background: #337c98; color: white; font: inherit; font-weight: bold; padding: .65em; }
+    #result button:hover { background: #205970; }
+    #status { position: absolute; clip-path: inset(50%); }
+  </style>
+  <script defer src="physics.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<main>
+  <svg id="field" viewBox="0 0 200 560" tabindex="0" role="application"
+       aria-label="Move to aim and click to shoot the pumpkin. Or use left and right arrows and Space. Press P to pause.">
+    <text id="score" x="19" y="32" font-size="14" fill="#566169">0</text>
+    <text id="unit" x="37" y="32" fill="#66737b" font-size="14">hits</text>
+    <text id="shots" x="91" y="32" fill="#66737b" font-size="14">10 left</text>
+
+    <g id="pumpkin" stroke-linecap="round" transform="translate(100 132)">
+      <path d="M0-15q-1-8 5-11" fill="none" stroke="#647f50" stroke-width="3.5"/>
+      <g fill="white" stroke="#ed8725" stroke-width="2.8">
+        <path d="M0-16C-32-25-32 23 0 16C32 23 32-25 0-16Z"/>
+        <ellipse rx="10" ry="17"/>
+      </g>
+    </g>
+    <path id="aim" fill="none" stroke="#9facb2" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 14"/>
+    <g id="shot" visibility="hidden">
+      <path id="trail" stroke="#bec9cf" stroke-width="3" stroke-linecap="round"/>
+      <circle id="ball" r="5" fill="#424b50"/>
+    </g>
+    <g id="sling">
+      <path d="M75 422L100 459 125 422M100 459V500" stroke="#4c555a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path id="band" d="M75 425L100 438 125 425" stroke="#76868d" stroke-width="2.5" fill="none"/>
+      <circle id="ammo" cx="100" cy="438" r="5.5" fill="#343d42"/>
+    </g>
+    <g fill="#67747c" font-size="14">
+      <text class="mouse" x="100" y="538">Aim &amp; click to shoot</text>
+      <text class="touch" x="100" y="538">Tap to shoot</text>
+    </g>
+    <g id="reward" visibility="hidden">
+      <text y="-2" font-size="23" fill="#414a50">Congrats!</text>
+      <text id="prize" y="26" font-size="19" fill="#ce6514"></text>
+    </g>
+    <g id="overlay" visibility="hidden">
+      <rect width="200" height="560" fill="white" opacity=".94"/>
+      <text x="100" y="267" fill="#414a50" font-size="22">Paused</text>
+      <text x="100" y="295" fill="#67747c" font-size="15">Tap to resume</text>
+    </g>
+  </svg>
+  <button id="reset" aria-label="Restart game" title="Restart">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 2v5h5M2 7a6 6 0 1 1 1.5 5"/>
+    </svg>
+  </button>
+  <button id="toggle" aria-label="Pause game" title="Pause">
+    <svg viewBox="0 0 16 16" fill="currentColor">
+      <path id="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+      <path id="resume" d="M3 1l12 7-12 7z"/>
+    </svg>
+  </button>
+  <div id="result" hidden>
+    <section>
+      <div id="school">Pumpkin University</div>
+      <strong><span id="honor"></span><br>Slingshot Scholar</strong>
+      <p id="summary"></p>
+      <dl id="tally" aria-label="Rewards this round"></dl>
+      <button id="again">Play again</button>
+    </section>
+  </div>
+  <span id="status" role="status"></span>
+</main>
+</body>
+</html>

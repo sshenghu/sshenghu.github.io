@@ -1,0 +1,83 @@
+---
+layout: splash
+title: More
+permalink: /more/
+---
+
+<link rel="stylesheet" href="{{ '/assets/arcade/more.css' | relative_url }}">
+<div class="arcade">
+  <h1>Have fun and relax a bit!</h1>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="bot" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="white">
+        <path d="M0-10v-6m-18 14v6m36-6v6M-9 11v4m18-4v4"/>
+        <circle cy="-17" r="2" fill="currentColor"/>
+        <rect x="-14" y="-11" width="28" height="23" rx="7"/>
+        <path d="M-6-3v4M6-3v4M-3 6h6"/>
+      </g>
+      <g id="mail" fill="white" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+        <rect x="-19" y="-13" width="38" height="26" rx="4"/>
+        <path d="M-18-10L0 2 18-10" fill="none"/>
+      </g>
+      <g id="basket" fill="white" stroke="#49555b" stroke-width="3.5" stroke-linejoin="round">
+        <path d="M-39 0h78l-8 23h-62z"/>
+        <path d="M-15 6l2 10M0 6v10M15 6l-2 10" stroke-linecap="round"/>
+      </g>
+      <g id="runner" fill="white" stroke="#49555b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-14-12v-19L-4-43H6l3-5 3 5 8 3v12H8v16z"/>
+        <path d="M-14-15Q-29-13-25-33Q-17-23-10-28M8-21l6 2M-4-43l-3-6-6 7-5-2 1 7" fill="#7abdd9"/>
+        <circle cx="8" cy="-36" r="2" fill="#49555b" stroke="none"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="games">
+    <button data-game="pumpkin" style="--accent:#ce6816">
+      <svg viewBox="0 0 240 102" aria-hidden="true">
+        <path d="M38 40l15 26 15-26M53 66v26" stroke-width="4"/>
+        <path d="M38 40l9 13 21-13" stroke-width="2"/><circle cx="47" cy="53" r="4" fill="currentColor"/>
+        <path class="guide" d="M64 34Q110 2 156 30"/>
+        <g transform="translate(187 43)">
+          <path d="M0-16q-1-9 5-11" stroke="#64834f"/>
+          <g stroke="#eb8725"><path d="M0-16C-32-25-32 23 0 16C32 23 32-25 0-16Z"/><ellipse rx="10" ry="17"/></g>
+        </g>
+      </svg>
+      <strong>Pumpkin Shot</strong><span>Take aim and make all 10 shots count.</span>
+    </button>
+    <button data-game="run" style="--accent:#267fa5">
+      <svg viewBox="0 0 240 102" aria-hidden="true">
+        <path d="M16 86h208" stroke="#abb8c0" stroke-width="2"/>
+        <path d="M25 48h16m-8 11h10" stroke="#79bad3"/>
+        <use href="#runner" x="79" y="69"/>
+        <path d="M72 57l-6 11-10-2m26-9 7 7 6 5"/>
+        <rect x="147" y="48" width="54" height="37" rx="5" stroke="#3887aa"/>
+        <text x="174" y="73" fill="#267fa5" font-size="17">DDL</text>
+      </svg>
+      <strong>Deadline Run</strong><span>Jump over exams, reviews and deadlines.</span>
+    </button>
+    <button data-game="catch" style="--accent:#218164">
+      <svg viewBox="0 0 240 102" aria-hidden="true">
+        <use href="#mail" transform="translate(59 28) rotate(-13)" color="#288b6b"/>
+        <use href="#mail" transform="translate(126 46) rotate(9)" color="#288b6b"/>
+        <use href="#mail" transform="translate(190 20) rotate(12)" color="#d36b60"/>
+        <path d="M123 12v9m10-13v13M68 56v9" stroke="#b2c3bf" stroke-width="2"/>
+        <use href="#basket" x="120" y="72"/>
+      </svg>
+      <strong>Catch the Offers</strong><span>Catch green letters and dodge the red ones.</span>
+    </button>
+    <button data-game="sync" style="--accent:#745ba7">
+      <svg viewBox="0 0 240 102" aria-hidden="true">
+        <use href="#bot" transform="translate(56 59) scale(1.32)" color="#7356ac"/>
+        <use href="#bot" transform="translate(184 59) scale(1.32)" color="#238591"/>
+        <path d="M31 86h50m78 0h50" stroke="#b6bec4" stroke-width="2"/>
+        <path d="M97 29q23-22 46 0m-38 8q15-14 30 0m-22 8q7-6 14 0"/>
+        <circle cx="120" cy="54" r="2" fill="currentColor"/>
+      </svg>
+      <strong>Robot Sync</strong><span>One signal, two robots. Dock them both.</span>
+    </button>
+  </div>
+  <dialog aria-labelledby="game-title">
+    <header><strong id="game-title"></strong><button class="close-game" aria-label="Close game">×</button></header>
+    <div id="stage"></div>
+  </dialog>
+</div>
+<script defer src="{{ '/assets/arcade/more.js' | relative_url }}"></script>

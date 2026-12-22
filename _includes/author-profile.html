@@ -123,10 +123,15 @@
 </div>
 {% if page.url == "/" %}
 {% assign visitor_key = "w-5Q_gsDLRFpg4_igfWsp96ihFC_MhvE3ma5odP-loQ" %}
-<div class="profile-visitor-map" style="width: 175px; max-width: 100%; margin: 1em auto 0;">
+{% capture visitor_image %}https://mapmyvisitors.com/map.png?cl=ffffff&amp;w=175&amp;t=tt&amp;d={{ visitor_key }}{% endcapture %}
+<div class="profile-visitor-map" data-image="{{ site.visitor_map_preview | default: visitor_image }}"{% if site.visitor_map_preview %} data-preview{% endif %}>
+  <noscript>
+    <img src="{{ site.visitor_map_preview | default: visitor_image }}" width="175" height="98" alt="Visitor map">
+  </noscript>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var box = document.querySelector('.profile-visitor-map');
+      if (!box) return;
       var sidebar = box.parentElement;
       var content = document.querySelector('.page__content');
       var desktop = window.matchMedia('(min-width: 57.8125em)');
@@ -135,28 +140,32 @@
         var target = desktop.matches || !content ? sidebar : content;
         if (box.parentElement !== target) target.appendChild(box);
       }
-
       placeMap();
       if (desktop.addEventListener) desktop.addEventListener('change', placeMap);
       else desktop.addListener(placeMap);
 
+      /* Load off-DOM so a failed or blocked request never paints a broken image. */
+      function showImage() {
+        var image = new Image(175, 98);
+        image.alt = 'Visitor map';
+        image.referrerPolicy = 'no-referrer';
+        image.onload = function () { box.replaceChildren(image); };
+        image.onerror = function () { box.remove(); };
+        image.src = box.dataset.image;
+      }
+
+      /* Keep the initial renderer on rotation to avoid counting another pageview. */
+      if (!desktop.matches || box.hasAttribute('data-preview')) {
+        showImage();
+        return;
+      }
       var widget = document.createElement('script');
       widget.id = 'mapmyvisitors';
       widget.async = true;
       widget.src = 'https://mapmyvisitors.com/map.js?cl=ffffff&w=a&t=tt&d={{ visitor_key }}';
-      widget.onerror = function () {
-        var image = new Image(175, 98);
-        image.alt = 'Visitor map';
-        image.style.cssText = 'display: block; max-width: 100%; height: auto;';
-        image.onerror = function () { box.remove(); };
-        image.src = 'https://mapmyvisitors.com/map.png?cl=ffffff&w=175&t=tt&d={{ visitor_key }}';
-        box.appendChild(image);
-      };
+      widget.onerror = showImage;
       box.appendChild(widget);
     });
   </script>
-  <noscript>
-    <img src="https://mapmyvisitors.com/map.png?cl=ffffff&amp;w=175&amp;t=tt&amp;d={{ visitor_key }}" width="175" height="98" style="max-width: 100%; height: auto;" alt="Visitor map">
-  </noscript>
 </div>
 {% endif %}

@@ -235,3 +235,19 @@
     }
   }
 }
+
+.profile-visitor-map {
+  width: 175px;
+  max-width: 100%;
+  margin: 1em auto 0;
+
+  > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &:empty {
+    display: none;
+  }
+}

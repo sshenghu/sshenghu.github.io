@@ -1,0 +1,71 @@
+.arcade { max-width: 980px; margin: 0 auto; text-align: center; color: #49555b; }
+.arcade h1 { margin: 0 0 24px; font-size: clamp(23px, 3vw, 30px); letter-spacing: -.5px; }
+.arcade .games { display: grid; grid-template-columns: 1fr 1fr; }
+.arcade button { font: inherit; cursor: pointer; color: inherit; margin: 0; border: 0; padding: 0; background: white; }
+.arcade button:focus-visible { outline: 2px solid #4293af; outline-offset: -3px; }
+.arcade [data-game] { display: grid; gap: 6px; justify-items: center; padding: 32px 12px; }
+.arcade [data-game]:nth-child(even) { border-left: 1px solid #e4e9ea; }
+.arcade [data-game]:nth-child(n+3) { border-top: 1px solid #e4e9ea; }
+.arcade [data-game] svg { width: min(100%, 240px); margin-bottom: 9px; transition: transform .18s; }
+.arcade svg { display: block; stroke: currentColor; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.arcade svg text { text-anchor: middle; font-weight: 600; stroke: none; }
+.arcade .guide { stroke: #a6b0b6; stroke-dasharray: .1 10; }
+.arcade [data-game] strong { font-size: 21px; color: var(--accent); }
+.arcade [data-game] span, .arcade .hint { color: #647178; font-size: 15px; line-height: 1.45; }
+.arcade [data-game]:is(:hover,:focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .arcade [data-game]:is(:hover,:focus-visible) svg { transform: translateY(-5px); }
+}
+.arcade dialog {
+  width: min(94vw, 550px); max-width: 94vw; max-height: 94dvh; padding: 18px;
+  background: white; color: inherit; margin: auto; border: 1px solid #e5eaec;
+  border-radius: 14px; box-shadow: 0 15px 60px #1e333e1f; text-align: center;
+}
+.arcade dialog::backdrop { background: rgba(37,51,60,.25); }
+.arcade dialog header, .arcade .stats { display: flex; align-items: center; justify-content: space-between; }
+.arcade dialog header { font-size: 21px; color: var(--accent); }
+.arcade .close-game { width: 38px; height: 38px; font-size: 28px; line-height: 1; color: #58636a; }
+.arcade dialog iframe { width: 100%; height: min(70dvh, 560px); border: none; display: block; }
+.arcade dialog:has(iframe) { width: min(94vw, 318px); }
+.arcade .stats { font-size: 15px; color: #647178; margin: 12px 0; font-variant-numeric: tabular-nums; }
+.arcade .hint { margin: 14px auto; max-width: 420px; }
+.arcade .field { width: 100%; touch-action: none; cursor: pointer; user-select: none; }
+.arcade .controls { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; align-items: center; }
+.arcade .controls button { min-width: 40px; font-size: 16px; min-height: 40px; padding: 6px 10px; border-radius: 8px; background: #f0f4f5; }
+.arcade .controls button[data-move] { font-size: 21px; }
+.arcade .controls button.main-action { color: white; background: var(--accent); padding: 8px 20px; }
+.arcade .controls button:disabled { opacity: .4; cursor: default; }
+.arcade .controls button:enabled:hover { filter: brightness(.93); }
+.arcade .finish { margin: 65px auto; font-size: 22px; font-weight: bold; }
+.arcade .run-victory { width: min(100%, 310px); margin: 12px auto; }
+.arcade .run-victory + .finish { margin: 0; color: var(--accent); font-size: 26px; }
+@media (prefers-reduced-motion: no-preference) {
+  .arcade .victory-jump { animation: victory-jump .7s .15s; }
+  .arcade .victory-arm { animation: lift-trophy .8s .1s backwards; }
+  .arcade .victory-cup { animation: lift-trophy .8s .1s backwards; --start: -40deg; --peak: 8deg; }
+  .arcade .victory-sparks { transform-origin: center; animation: victory-burst .8s .24s backwards; }
+}
+@keyframes victory-jump {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-17px); }
+}
+@keyframes lift-trophy {
+  from { transform: rotate(var(--start, 40deg)); }
+  48% { transform: rotate(var(--peak, -8deg)); }
+  to { transform: rotate(0); }
+}
+@keyframes victory-burst {
+  from { transform: scale(.45); opacity: 0; }
+  65% { transform: scale(1.08); opacity: 1; }
+  to { transform: scale(1); }
+}
+.arcade .robot { transition: transform .125s ease-out; }
+@media (max-width: 650px) {
+  .arcade .games { grid-template-columns: 1fr; }
+  .arcade [data-game]:nth-child(even) { border-left: 0; border-top: 1px solid #e4e9ea; }
+  .arcade [data-game] { padding: 23px 4px; }
+  .arcade [data-game] svg { width: 186px; }
+  .arcade dialog { padding: 12px; }
+  .arcade .controls button { padding: 4px 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .arcade .robot { transition: none; } }
