@@ -124,45 +124,6 @@
 {% if page.url == "/" %}
 {% assign visitor_key = "w-5Q_gsDLRFpg4_igfWsp96ihFC_MhvE3ma5odP-loQ" %}
 {% capture visitor_image %}https://mapmyvisitors.com/map.png?cl=ffffff&amp;w=175&amp;t=tt&amp;d={{ visitor_key }}{% endcapture %}
-<div class="profile-extras">
-<style>
-  .profile-schools {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 175px;
-    max-width: 100%;
-    margin: 24px auto 0;
-  }
-  .profile-schools a {
-    display: block;
-    width: 46px;
-    overflow: hidden;
-    border: 0;
-  }
-  .profile-schools a img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-  }
-  /* Match the printed diameter despite the white margin in the UESTC image. */
-  .profile-schools .uestc img { transform: scale(1.31); }
-</style>
-  <div class="profile-schools" role="group" aria-label="Education">
-    <a href="https://www.bashu.com.cn/" title="Chongqing Bashu Secondary School · High school">
-      <img src="{{ base_path }}/images/bashu.png" width="46" height="46" alt="Chongqing Bashu Secondary School, high school">
-    </a>
-    <a class="uestc" href="https://www.uestc.edu.cn/" title="University of Electronic Science and Technology of China · B.Eng. and M.A.Sc.">
-      <img src="{{ base_path }}/images/uestc.png" width="46" height="46" alt="UESTC, B.Eng. and M.A.Sc.">
-    </a>
-    <a href="https://uwaterloo.ca/" title="University of Waterloo · Ph.D.">
-      <img src="{{ base_path }}/images/waterloo.png" width="46" height="46" alt="University of Waterloo, Ph.D.">
-    </a>
-  </div>
 <div class="profile-visitor-map" data-image="{{ site.visitor_map_preview | default: visitor_image }}"{% if site.visitor_map_preview %} data-preview{% endif %}>
   <noscript>
     <img src="{{ site.visitor_map_preview | default: visitor_image }}" width="175" height="98" alt="Visitor map">
@@ -171,14 +132,13 @@
     document.addEventListener('DOMContentLoaded', function () {
       var box = document.querySelector('.profile-visitor-map');
       if (!box) return;
-      var extras = box.parentElement;
-      var sidebar = extras.parentElement;
+      var sidebar = box.parentElement;
       var content = document.querySelector('.page__content');
       var desktop = window.matchMedia('(min-width: 57.8125em)');
 
       function placeMap() {
         var target = desktop.matches || !content ? sidebar : content;
-        if (extras.parentElement !== target) target.appendChild(extras);
+        if (box.parentElement !== target) target.appendChild(box);
       }
       placeMap();
       if (desktop.addEventListener) desktop.addEventListener('change', placeMap);
@@ -207,6 +167,5 @@
       box.appendChild(widget);
     });
   </script>
-</div>
 </div>
 {% endif %}
