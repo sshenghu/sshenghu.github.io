@@ -124,6 +124,7 @@
 {% if page.url == "/" %}
 {% assign visitor_key = "w-5Q_gsDLRFpg4_igfWsp96ihFC_MhvE3ma5odP-loQ" %}
 {% capture visitor_image %}https://mapmyvisitors.com/map.png?cl=ffffff&amp;w=175&amp;t=tt&amp;d={{ visitor_key }}{% endcapture %}
+<div class="profile-extras">
 <style>
   .profile-schools {
     display: flex;
@@ -151,7 +152,6 @@
   /* Match the printed diameter despite the white margin in the UESTC image. */
   .profile-schools .uestc img { transform: scale(1.31); }
 </style>
-<div class="profile-extras">
   <div class="profile-schools" role="group" aria-label="Education">
     <a href="https://www.bashu.com.cn/" title="Chongqing Bashu Secondary School · High school">
       <img src="{{ base_path }}/images/bashu.png" width="46" height="46" alt="Chongqing Bashu Secondary School, high school">
